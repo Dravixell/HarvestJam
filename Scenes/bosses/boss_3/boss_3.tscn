@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://clg1f7edbuyhm"]
+
+[ext_resource type="Script" uid="uid://b04cw2igt5bo3" path="res://Scenes/bosses/boss_3/boss_3.gd" id="1_n2jq0"]
+[ext_resource type="PackedScene" uid="uid://dol5yqgx2c7wx" path="res://Scenes/ball/ball.tscn" id="2_tl81i"]
+[ext_resource type="PackedScene" uid="uid://cq5sb2xnvso4" path="res://Scenes/ball/unhittable_ball.tscn" id="3_mk6dq"]
+[ext_resource type="Texture2D" uid="uid://b5fi31jn7fosq" path="res://Assets/boss_3/Boss3_drav_spider_0000.png" id="4_k5csg"]
+[ext_resource type="Texture2D" uid="uid://v6awchjftx2u" path="res://Assets/boss_3/Boss3_Drav_damage_0000.png" id="5_fysah"]
+[ext_resource type="Texture2D" uid="uid://cn3gfkgahycc8" path="res://Assets/boss_3/Boss3_drav_0000.png" id="5_tl81i"]
+[ext_resource type="Texture2D" uid="uid://s8cdue32apm7" path="res://Assets/boss_3/Boss3_Drav_damage_0001.png" id="6_i884u"]
+[ext_resource type="Texture2D" uid="uid://cx1dhu5qqinkt" path="res://Assets/boss_3/Boss3_drav_Ra_0000.png" id="8_57sua"]
+[ext_resource type="AudioStream" uid="uid://blfdkam3pqo8m" path="res://Assets/sfx/boss_4/hit4.mp3" id="9_57sua"]
+[ext_resource type="AudioStream" uid="uid://c8e8i4fl6k34w" path="res://Assets/sfx/boss_4/hurt4.mp3" id="10_7a5xo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_fysah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_i884u")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_tl81i")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(140, 183.5)
+
+[node name="boss_3" type="Area2D" unique_id=1845394732]
+position = Vector2(0, -6)
+script = ExtResource("1_n2jq0")
+ball_scene = ExtResource("2_tl81i")
+spiky_scene = ExtResource("3_mk6dq")
+max_health = 25
+phase2_at_health = 20
+max_tennis_balls = 20
+serve_again_after = 1.5
+racket_texture = ExtResource("8_57sua")
+
+[node name="SpiderSilk" type="Sprite2D" parent="." unique_id=1085720670]
+texture_filter = 1
+position = Vector2(-21.999998, -189)
+rotation = 1.5707964
+scale = Vector2(1.64, 2.08)
+texture = ExtResource("4_k5csg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=176340984]
+position = Vector2(-5, 29)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"normal"
+frame_progress = 0.8959079
+
+[node name="racket_spawn_points" type="Node2D" parent="." unique_id=869514668]
+position = Vector2(10, -195)
+
+[node name="left" type="Node2D" parent="racket_spawn_points" unique_id=101333925]
+
+[node name="behindfront1" type="Marker2D" parent="racket_spawn_points/left" unique_id=738272025]
+position = Vector2(-145, 243)
+
+[node name="behindfront2" type="Marker2D" parent="racket_spawn_points/left" unique_id=538429342]
+position = Vector2(-140, 192)
+
+[node name="behindfront3" type="Marker2D" parent="racket_spawn_points/left" unique_id=1480459594]
+position = Vector2(-125, 140)
+
+[node name="front" type="Marker2D" parent="racket_spawn_points/left" unique_id=1672234106]
+position = Vector2(-123, 301)
+
+[node name="right" type="Node2D" parent="racket_spawn_points" unique_id=644278584]
+
+[node name="behindfront1" type="Marker2D" parent="racket_spawn_points/right" unique_id=692829922]
+position = Vector2(121, 246)
+
+[node name="front" type="Marker2D" parent="racket_spawn_points/right" unique_id=763338881]
+position = Vector2(93, 302)
+
+[node name="behindfront2" type="Marker2D" parent="racket_spawn_points/right" unique_id=1486096473]
+position = Vector2(111, 193)
+
+[node name="behindfront3" type="Marker2D" parent="racket_spawn_points/right" unique_id=907330580]
+position = Vector2(95, 139)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=10017867]
+
+[node name="startPoint" type="Marker2D" parent="Node2D" unique_id=914484016]
+position = Vector2(-4, -378)
+
+[node name="endPoint" type="Marker2D" parent="Node2D" unique_id=1961755601]
+position = Vector2(-1, 75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=22941249]
+position = Vector2(-4, 41.75)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="swingPlace" type="Marker2D" parent="." unique_id=1908706804]
+position = Vector2(-3, -342)
+
+[node name="Hit4" type="AudioStreamPlayer" parent="." unique_id=1178064405]
+stream = ExtResource("9_57sua")
+volume_db = -17.558
+
+[node name="Hurt4" type="AudioStreamPlayer" parent="." unique_id=1410399562]
+stream = ExtResource("10_7a5xo")
+volume_db = -14.856

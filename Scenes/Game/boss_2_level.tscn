@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://0ovbo6mjmatt"]
+
+[ext_resource type="PackedScene" uid="uid://dqhy5n02wyk08" path="res://Scenes/Game/game.tscn" id="1_4hvvc"]
+[ext_resource type="FontFile" uid="uid://eefjlc5hf4sf" path="res://Assets/UI/Pixel Game.otf" id="2_femr0"]
+[ext_resource type="PackedScene" uid="uid://nkyf55rqwhw8" path="res://Scenes/bosses/boss_2/boss_2.tscn" id="2_kd7pr"]
+[ext_resource type="Texture2D" uid="uid://dtxxg3sio5e2o" path="res://Assets/cards/Card_boss_drav2.png" id="4_bf00b"]
+[ext_resource type="AudioStream" uid="uid://bcnptgxggnv5i" path="res://Assets/music/little_kid_music.mp3" id="4_femr0"]
+
+[node name="boss_2_level" unique_id=729707173 instance=ExtResource("1_4hvvc")]
+boss_name = "Little Timmy"
+next_level = "uid://c05hnvl14d1na"
+stop_boss_hit = 0.1
+stop_player_hit = 0.12
+pixel_font = ExtResource("2_femr0")
+
+[node name="boss_2" parent="." index="1" unique_id=1205592690 instance=ExtResource("2_kd7pr")]
+position = Vector2(671, 319)
+parry_chance = 0.5
+streak_parries = 5
+move_speed = 180.0
+move_axis = 0
+idle_chance = 0.476
+heavy_chance = 0.6
+heavy_min_gap = 1
+windup_time = 0.25
+heavy_speed = 3000.0
+curve_degrees = 110.0
+
+[node name="IntroCard" parent="." index="8" unique_id=2097013232]
+card_scale = Vector2(0.5, 0.5)
+
+[node name="CardSprite" parent="IntroCard" index="0" unique_id=194858648]
+texture = ExtResource("4_bf00b")
+
+[node name="level_music" parent="." index="9" unique_id=2070691059]
+music = ExtResource("4_femr0")
+volume = 0.1

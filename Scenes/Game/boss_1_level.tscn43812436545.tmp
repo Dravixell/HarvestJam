@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cckywm3sb01rh"]
+
+[ext_resource type="PackedScene" uid="uid://dqhy5n02wyk08" path="res://Scenes/Game/game.tscn" id="1_bxnag"]
+[ext_resource type="PackedScene" uid="uid://chfsx8fy5bp3d" path="res://Scenes/bosses/boss_1/boss_1.tscn" id="2_i8eg4"]
+
+[node name="boss_1_level" unique_id=729707173 node_paths=PackedStringArray("current_boss") instance=ExtResource("1_bxnag")]
+current_boss = NodePath("Boss_1")
+drain_time = null
+shake_strength = null
+shake_time = null
+flash_color = null
+flash_time = null
+
+[node name="Boss_1" parent="." index="1" unique_id=1697839054 instance=ExtResource("2_i8eg4")]
+
+[node name="healthBar" parent="CanvasLayer" parent_id_path=PackedInt32Array(151181997) index="0" unique_id=1277867573 node_paths=PackedStringArray("current_boss")]
+current_boss = NodePath("../../Boss_1")

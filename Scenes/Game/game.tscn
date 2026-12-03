@@ -1,0 +1,354 @@
+[gd_scene format=3 uid="uid://dqhy5n02wyk08"]
+
+[ext_resource type="Script" uid="uid://dxvxtwo8ddli4" path="res://Scenes/Game/game.gd" id="1_qtymf"]
+[ext_resource type="Texture2D" uid="uid://ei1vrxsshwxj" path="res://Assets/random_stuff/Background_Driv.jpg" id="3_8e3kh"]
+[ext_resource type="PackedScene" uid="uid://bcwgom0vkdxcb" path="res://Scenes/player/player.tscn" id="3_qikps"]
+[ext_resource type="Texture2D" uid="uid://dnd5uw4bqv5uc" path="res://Assets/UI/health_ui_border.png" id="6_flgk0"]
+[ext_resource type="Texture2D" uid="uid://dxovaltut8b7p" path="res://Assets/UI/health_ui_borderV2.png" id="6_xfil1"]
+[ext_resource type="Texture2D" uid="uid://wxbape36ak3x" path="res://Assets/UI/fillV2.png" id="8_huoen"]
+[ext_resource type="Script" uid="uid://6hgdam71rxad" path="res://Scenes/Game/health_bar.gd" id="9_huoen"]
+[ext_resource type="Texture2D" uid="uid://dt8i6plehhp5i" path="res://Assets/UI/heartsV2.png" id="10_7jvlm"]
+[ext_resource type="Script" uid="uid://c3prt222k4agm" path="res://Scenes/Game/h_box_container.gd" id="11_ypmwd"]
+[ext_resource type="Script" uid="uid://53wofklyf76l" path="res://Scenes/Game/volume_slider.gd" id="14_3gqeb"]
+[ext_resource type="Script" uid="uid://u0virkkotww3" path="res://Scenes/spectators/spectator.gd" id="14_56bk2"]
+[ext_resource type="PackedScene" uid="uid://cfc4tm85h1jjc" path="res://Scenes/spectators/spectator.tscn" id="14_upfqs"]
+[ext_resource type="FontFile" uid="uid://eefjlc5hf4sf" path="res://Assets/UI/Pixel Game.otf" id="15_2vowc"]
+[ext_resource type="Script" uid="uid://be8v6dxtedxtf" path="res://Scenes/Game/pause_menu.gd" id="15_56qi8"]
+[ext_resource type="Texture2D" uid="uid://cpbrld7gv02al" path="res://Assets/spectators/spectators_drav1.png" id="15_nxex1"]
+[ext_resource type="Texture2D" uid="uid://ci0noknd8bl1m" path="res://Assets/spectators/spectators_drav8.png" id="16_pa3qg"]
+[ext_resource type="Texture2D" uid="uid://61fo3rloc5ep" path="res://Assets/spectators/spectators_drav2.png" id="17_2lc0x"]
+[ext_resource type="Texture2D" uid="uid://dp4w74jfc80rs" path="res://Assets/spectators/spectators_drav5.png" id="18_4ti5a"]
+[ext_resource type="Texture2D" uid="uid://bnqbyoo18h48w" path="res://Assets/spectators/spectators_drav3.png" id="19_pmm7v"]
+[ext_resource type="Texture2D" uid="uid://bovh3yk7isddn" path="res://Assets/spectators/spectators_drav7.png" id="20_3gqeb"]
+[ext_resource type="Texture2D" uid="uid://ckhk1sy2rfbeg" path="res://Assets/spectators/spectators_drav14.png" id="21_3gqeb"]
+[ext_resource type="Texture2D" uid="uid://dhgcunx07o7aj" path="res://Assets/spectators/spectators_drav4.png" id="21_7pdpw"]
+[ext_resource type="Texture2D" uid="uid://bro0aa0f4vvqg" path="res://Assets/spectators/spectators_drav12.png" id="21_d3jd4"]
+[ext_resource type="Texture2D" uid="uid://i6ofndnuvt1s" path="res://Assets/spectators/spectators_drav15.png" id="22_7pdpw"]
+[ext_resource type="Texture2D" uid="uid://dtqhjyte4fveq" path="res://Assets/spectators/spectators_drav11.png" id="22_56bk2"]
+[ext_resource type="Script" uid="uid://c0gc4d3fy1pai" path="res://Scenes/Game/intro_card.gd" id="22_pa3qg"]
+[ext_resource type="PackedScene" uid="uid://d177am7hseoyq" path="res://Scenes/level_music.tscn" id="23_2lc0x"]
+[ext_resource type="Texture2D" uid="uid://43dkraoguv24" path="res://Assets/spectators/spectators_drav16.png" id="24_6k7u1"]
+[ext_resource type="AudioStream" uid="uid://d1gpm3hrpvxan" path="res://Assets/sfx/crowd/Cheering no toot.wav" id="24_pmm7v"]
+[ext_resource type="AudioStream" uid="uid://b1d7go1nvkfef" path="res://Assets/sfx/crowd/Cheering.wav" id="25_3gqeb"]
+[ext_resource type="Texture2D" uid="uid://dc3sfqiseyjql" path="res://Assets/spectators/spectators_drav13.png" id="25_diago"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(1503, 276)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxfds"]
+size = Vector2(1081, 75)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
+font = ExtResource("15_2vowc")
+font_size = 140
+
+[node name="Game" type="Node2D" unique_id=729707173]
+script = ExtResource("1_qtymf")
+stop_boss_hit = 0.09
+stop_player_hit = 0.1
+
+[node name="bg_objects" type="Node2D" parent="." unique_id=906533854]
+
+[node name="Sprite2D" type="Sprite2D" parent="bg_objects" unique_id=1807399146]
+position = Vector2(742.50006, 539.75)
+scale = Vector2(0.5637814, 0.5152599)
+texture = ExtResource("3_8e3kh")
+
+[node name="borders" type="Node2D" parent="." unique_id=948935367]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="borders" unique_id=94184532]
+collision_layer = 16
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="borders/StaticBody2D" unique_id=1050745696]
+polygon = PackedVector2Array(1, -8, 1, 1077, 213, 1080, 211, 949, 209, 218, 237, 218, 236, 199, 139, 130, 276, 87, 507, 88, 1212, 98, 1332, 130, 1236, 201, 1237, 219, 1265, 220, 1265, 460, 1263, 1038, 1473, 1039, 1477, -5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="borders/StaticBody2D" unique_id=1955104715]
+position = Vector2(730, 1174)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="player" parent="." unique_id=2118574262 instance=ExtResource("3_qikps")]
+position = Vector2(514, 869)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=151181997]
+
+[node name="healthBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1277867573]
+modulate = Color(1, 1, 1, 0.9372549)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -487.5
+offset_top = 6.0
+offset_right = 512.5
+offset_bottom = 86.0
+grow_horizontal = 2
+value = 50.0
+texture_under = ExtResource("6_xfil1")
+texture_over = ExtResource("6_flgk0")
+texture_progress = ExtResource("8_huoen")
+script = ExtResource("9_huoen")
+
+[node name="DeathScreen" type="Control" parent="CanvasLayer" unique_id=608674790]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1291771269 node_paths=PackedStringArray("player")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = -133.0
+offset_right = 398.0
+offset_bottom = -24.0
+grow_vertical = 0
+script = ExtResource("11_ypmwd")
+player = NodePath("../../player")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=433985801]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("10_7jvlm")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=1491769070]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("10_7jvlm")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=1577247627]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("10_7jvlm")
+
+[node name="netColli" type="StaticBody2D" parent="." unique_id=1733228409]
+collision_layer = 512
+collision_mask = 0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="netColli" unique_id=883124475]
+position = Vector2(745.5, 556.5)
+shape = SubResource("RectangleShape2D_qxfds")
+metadata/_edit_lock_ = true
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=213704281]
+layer = 1000
+script = ExtResource("15_56qi8")
+
+[node name="Panel" type="Panel" parent="PauseMenu" unique_id=848230340]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PauseMenu" unique_id=1649366952]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.5
+offset_top = -170.0
+offset_right = 178.5
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "Paused"
+label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="Panel2" type="Panel" parent="PauseMenu" unique_id=1750887307]
+offset_left = 604.0
+offset_top = 528.0
+offset_right = 912.0
+offset_bottom = 556.0
+
+[node name="VolumeSlider" type="HSlider" parent="PauseMenu/Panel2" unique_id=651597651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+value = 50.0
+script = ExtResource("14_3gqeb")
+
+[node name="spectators" type="Node2D" parent="." unique_id=1874760976]
+
+[node name="right" type="Node2D" parent="spectators" unique_id=1699504886]
+
+[node name="SpectatorsDrav21" type="Sprite2D" parent="spectators/right" unique_id=531852820]
+position = Vector2(159.00002, 214.00002)
+scale = Vector2(0.7533784, 0.7533784)
+texture = ExtResource("25_diago")
+flip_h = true
+script = ExtResource("14_56bk2")
+
+[node name="SpectatorsDrav20" type="Sprite2D" parent="spectators/right" unique_id=1248274471]
+position = Vector2(157, 351)
+scale = Vector2(0.82746464, 0.8274646)
+texture = ExtResource("24_6k7u1")
+flip_h = true
+script = ExtResource("14_56bk2")
+
+[node name="Spectator12" parent="spectators/right" unique_id=1112510725 instance=ExtResource("14_upfqs")]
+position = Vector2(155.00002, 473)
+scale = Vector2(0.9459459, 0.9459461)
+texture = ExtResource("16_pa3qg")
+flip_h = true
+
+[node name="SpectatorsDrav22" type="Sprite2D" parent="spectators/right" unique_id=1937323334]
+position = Vector2(157.01563, 597.10046)
+scale = Vector2(1.0575927, 1.057593)
+texture = ExtResource("21_3gqeb")
+flip_h = true
+script = ExtResource("14_56bk2")
+
+[node name="Spectator11" parent="spectators/right" unique_id=819180182 instance=ExtResource("14_upfqs")]
+position = Vector2(156.00002, 738)
+scale = Vector2(0.89965606, 0.8996559)
+texture = ExtResource("17_2lc0x")
+flip_h = true
+
+[node name="SpectatorsDrav18" type="Sprite2D" parent="spectators/right" unique_id=1791675052]
+position = Vector2(68, 172)
+texture = ExtResource("22_56bk2")
+flip_h = true
+script = ExtResource("14_56bk2")
+
+[node name="Spectator7" parent="spectators/right" unique_id=1322309652 instance=ExtResource("14_upfqs")]
+position = Vector2(70.00001, 329)
+scale = Vector2(0.8749998, 0.8749999)
+texture = ExtResource("18_4ti5a")
+flip_h = true
+
+[node name="SpectatorsDrav19" type="Sprite2D" parent="spectators/right" unique_id=538969714]
+position = Vector2(161, 839)
+scale = Vector2(0.81702816, 0.81702816)
+texture = ExtResource("22_7pdpw")
+flip_h = true
+script = ExtResource("14_56bk2")
+
+[node name="Spectator9" parent="spectators/right" unique_id=816607888 instance=ExtResource("14_upfqs")]
+position = Vector2(70, 462)
+scale = Vector2(1.0038126, 1.0038122)
+texture = ExtResource("20_3gqeb")
+flip_h = true
+
+[node name="Spectator8" parent="spectators/right" unique_id=1483255905 instance=ExtResource("14_upfqs")]
+position = Vector2(59.000004, 626)
+scale = Vector2(0.79122335, 0.7912233)
+texture = ExtResource("19_pmm7v")
+flip_h = true
+
+[node name="SpectatorsDrav17" type="Sprite2D" parent="spectators/right" unique_id=153917452]
+position = Vector2(58.000004, 777)
+scale = Vector2(0.8420864, 0.8420863)
+texture = ExtResource("21_d3jd4")
+flip_h = true
+script = ExtResource("14_56bk2")
+
+[node name="Spectator10" parent="spectators/right" unique_id=408280275 instance=ExtResource("14_upfqs")]
+position = Vector2(69, 918.00006)
+scale = Vector2(0.9610392, 0.9610392)
+texture = ExtResource("21_7pdpw")
+flip_h = true
+
+[node name="SpectatorsDrav1" type="Sprite2D" parent="spectators/right" unique_id=2122020298]
+position = Vector2(165, 972.99994)
+scale = Vector2(0.8362832, 0.8362832)
+texture = ExtResource("15_nxex1")
+flip_h = true
+script = ExtResource("14_56bk2")
+
+[node name="left" type="Node2D" parent="spectators" unique_id=1344218423]
+
+[node name="SpectatorsDrav12" type="Sprite2D" parent="spectators/left" unique_id=1146685075]
+position = Vector2(1420, 176)
+scale = Vector2(0.7610957, 0.76109564)
+texture = ExtResource("21_d3jd4")
+script = ExtResource("14_56bk2")
+
+[node name="SpectatorsDrav11" type="Sprite2D" parent="spectators/left" unique_id=781764974]
+position = Vector2(1416, 298)
+texture = ExtResource("22_56bk2")
+script = ExtResource("14_56bk2")
+
+[node name="Spectator4" parent="spectators/left" unique_id=1674122174 instance=ExtResource("14_upfqs")]
+position = Vector2(1414, 452.00003)
+scale = Vector2(0.8749999, 0.8749999)
+texture = ExtResource("18_4ti5a")
+
+[node name="Spectator3" parent="spectators/left" unique_id=1090725702 instance=ExtResource("14_upfqs")]
+position = Vector2(1418, 624)
+scale = Vector2(0.7960991, 0.79609907)
+texture = ExtResource("19_pmm7v")
+
+[node name="Spectator2" parent="spectators/left" unique_id=1697727895 instance=ExtResource("14_upfqs")]
+position = Vector2(1408.0001, 754)
+scale = Vector2(1.0530002, 1.053)
+texture = ExtResource("20_3gqeb")
+
+[node name="Spectator" parent="spectators/left" unique_id=1995396207 instance=ExtResource("14_upfqs")]
+position = Vector2(1405, 932)
+scale = Vector2(0.93506503, 0.93506503)
+texture = ExtResource("21_7pdpw")
+
+[node name="SpectatorsDrav15" type="Sprite2D" parent="spectators/left" unique_id=1209470605]
+position = Vector2(1327, 212)
+scale = Vector2(0.7789841, 0.7789841)
+texture = ExtResource("22_7pdpw")
+script = ExtResource("14_56bk2")
+
+[node name="SpectatorsDrav16" type="Sprite2D" parent="spectators/left" unique_id=168008290]
+position = Vector2(1329.9999, 344)
+scale = Vector2(0.8591545, 0.85915446)
+texture = ExtResource("24_6k7u1")
+script = ExtResource("14_56bk2")
+
+[node name="SpectatorsDrav13" type="Sprite2D" parent="spectators/left" unique_id=1367888777]
+position = Vector2(1327, 501)
+scale = Vector2(0.8581081, 0.8581081)
+texture = ExtResource("25_diago")
+script = ExtResource("14_56bk2")
+
+[node name="Spectator5" parent="spectators/left" unique_id=2073450986 instance=ExtResource("14_upfqs")]
+position = Vector2(1329, 620)
+scale = Vector2(0.7362383, 0.73623824)
+texture = ExtResource("17_2lc0x")
+
+[node name="SpectatorsDrav14" type="Sprite2D" parent="spectators/left" unique_id=192535670]
+position = Vector2(1323, 717.99994)
+scale = Vector2(0.98966914, 0.98966914)
+texture = ExtResource("21_3gqeb")
+script = ExtResource("14_56bk2")
+
+[node name="Spectator6" parent="spectators/left" unique_id=1710213789 instance=ExtResource("14_upfqs")]
+position = Vector2(1323.0001, 851.00006)
+scale = Vector2(0.8485356, 0.8485356)
+texture = ExtResource("16_pa3qg")
+
+[node name="Spectator13" parent="spectators/left" unique_id=1866716153 instance=ExtResource("14_upfqs")]
+position = Vector2(1324, 975.00006)
+scale = Vector2(0.75442606, 0.7544261)
+texture = ExtResource("15_nxex1")
+
+[node name="IntroCard" type="CanvasLayer" parent="." unique_id=2097013232]
+script = ExtResource("22_pa3qg")
+
+[node name="CardSprite" type="Sprite2D" parent="IntroCard" unique_id=194858648]
+
+[node name="level_music" parent="." unique_id=2070691059 instance=ExtResource("23_2lc0x")]
+
+[node name="CheeringNoToot" type="AudioStreamPlayer" parent="." unique_id=674109892]
+stream = ExtResource("24_pmm7v")
+volume_db = -20.634
+
+[node name="Cheering" type="AudioStreamPlayer" parent="." unique_id=1279880136]
+stream = ExtResource("25_3gqeb")
+volume_db = -47.528

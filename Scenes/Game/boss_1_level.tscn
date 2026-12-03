@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://cckywm3sb01rh"]
+
+[ext_resource type="PackedScene" uid="uid://dqhy5n02wyk08" path="res://Scenes/Game/game.tscn" id="1_bxnag"]
+[ext_resource type="PackedScene" uid="uid://chfsx8fy5bp3d" path="res://Scenes/bosses/boss_1/boss_1.tscn" id="2_i8eg4"]
+[ext_resource type="Texture2D" uid="uid://bnw8ngg3pub5m" path="res://Assets/random_stuff/volume.png" id="3_1g3pg"]
+[ext_resource type="Texture2D" uid="uid://bjvagm64idlby" path="res://Assets/cards/Card_boss_drav.png" id="4_1g3pg"]
+[ext_resource type="Texture2D" uid="uid://dc3sfqiseyjql" path="res://Assets/spectators/spectators_drav13.png" id="4_2e6nj"]
+[ext_resource type="AudioStream" uid="uid://yfljm2fjvivo" path="res://Assets/music/unc.wav" id="4_41xpc"]
+[ext_resource type="Texture2D" uid="uid://43dkraoguv24" path="res://Assets/spectators/spectators_drav16.png" id="5_m6i20"]
+[ext_resource type="Script" uid="uid://u0virkkotww3" path="res://Scenes/spectators/spectator.gd" id="5_n4jwd"]
+[ext_resource type="PackedScene" uid="uid://cfc4tm85h1jjc" path="res://Scenes/spectators/spectator.tscn" id="6_n4jwd"]
+[ext_resource type="Texture2D" uid="uid://ci0noknd8bl1m" path="res://Assets/spectators/spectators_drav8.png" id="7_exrgt"]
+[ext_resource type="Texture2D" uid="uid://ckhk1sy2rfbeg" path="res://Assets/spectators/spectators_drav14.png" id="8_oon6c"]
+[ext_resource type="Texture2D" uid="uid://61fo3rloc5ep" path="res://Assets/spectators/spectators_drav2.png" id="9_ik4ym"]
+[ext_resource type="Texture2D" uid="uid://dtqhjyte4fveq" path="res://Assets/spectators/spectators_drav11.png" id="10_5ifoa"]
+[ext_resource type="Texture2D" uid="uid://dp4w74jfc80rs" path="res://Assets/spectators/spectators_drav5.png" id="11_3v77t"]
+[ext_resource type="Texture2D" uid="uid://i6ofndnuvt1s" path="res://Assets/spectators/spectators_drav15.png" id="12_o0251"]
+[ext_resource type="Texture2D" uid="uid://bovh3yk7isddn" path="res://Assets/spectators/spectators_drav7.png" id="13_6gqsg"]
+[ext_resource type="Texture2D" uid="uid://bnqbyoo18h48w" path="res://Assets/spectators/spectators_drav3.png" id="14_opq0l"]
+[ext_resource type="Texture2D" uid="uid://bro0aa0f4vvqg" path="res://Assets/spectators/spectators_drav12.png" id="15_2gjv5"]
+[ext_resource type="Texture2D" uid="uid://dhgcunx07o7aj" path="res://Assets/spectators/spectators_drav4.png" id="16_8rl71"]
+[ext_resource type="Texture2D" uid="uid://cpbrld7gv02al" path="res://Assets/spectators/spectators_drav1.png" id="17_xr1k3"]
+
+[node name="boss_1_level" unique_id=729707173 instance=ExtResource("1_bxnag")]
+boss_name = "Uncle Dave"
+next_level = "uid://0ovbo6mjmatt"
+stop_boss_hit = 0.1
+stop_player_hit = 0.12
+
+[node name="Boss_1" parent="." index="1" unique_id=1697839054 instance=ExtResource("2_i8eg4")]
+position = Vector2(728, 266)
+max_health = 12
+phase2_at_health = 5
+parry_chance = 0.4
+
+[node name="CollisionPolygon2D" parent="borders/StaticBody2D" parent_id_path=PackedInt32Array(94184532) index="0" unique_id=1050745696]
+polygon = PackedVector2Array(1, -8, 1, 1077, 213, 1080, 211, 949, 209, 218, 237, 218, 236, 199, 139, 130, 278, 89, 506, 86, 1255, 82, 1332, 130, 1236, 201, 1237, 219, 1265, 220, 1265, 460, 1263, 1038, 1473, 1039, 1477, -5)
+
+[node name="healthBar" parent="CanvasLayer" parent_id_path=PackedInt32Array(151181997) index="0" unique_id=1277867573 node_paths=PackedStringArray("current_boss")]
+current_boss = NodePath("../../Boss_1")
+
+[node name="CollisionShape2D2" parent="netColli" parent_id_path=PackedInt32Array(1733228409) index="0" unique_id=883124475]
+light_mask = 512
+visibility_layer = 0
+
+[node name="Panel2" parent="PauseMenu" parent_id_path=PackedInt32Array(213704281) index="2" unique_id=1750887307]
+modulate = Color(1, 1, 1, 0.8627451)
+offset_left = 611.0
+offset_right = 919.0
+
+[node name="Volume" type="Sprite2D" parent="PauseMenu" parent_id_path=PackedInt32Array(213704281) index="3" unique_id=1492835128]
+position = Vector2(585, 541)
+scale = Vector2(0.085, 0.085)
+texture = ExtResource("3_1g3pg")
+
+[node name="right" parent="spectators" parent_id_path=PackedInt32Array(1874760976) index="0" unique_id=1699504886]
+visible = false
+
+[node name="Spectator8" parent="spectators/right" index="9" unique_id=1483255905]
+position = Vector2(61.000004, 813.00006)
+
+[node name="SpectatorsDrav17" parent="spectators/right" index="10" unique_id=153917452]
+position = Vector2(63.000004, 949)
+
+[node name="Spectator13" parent="spectators/left" parent_id_path=PackedInt32Array(1344218423) index="12" unique_id=1866716153]
+position = Vector2(1320, 970)
+
+[node name="right2" type="Node2D" parent="spectators" parent_id_path=PackedInt32Array(1874760976) index="2" unique_id=261781128]
+
+[node name="SpectatorsDrav21" type="Sprite2D" parent="spectators/right2" index="0" unique_id=1677431278]
+position = Vector2(159.00002, 214.00002)
+scale = Vector2(0.7533784, 0.7533784)
+texture = ExtResource("4_2e6nj")
+flip_h = true
+script = ExtResource("5_n4jwd")
+
+[node name="SpectatorsDrav20" type="Sprite2D" parent="spectators/right2" index="1" unique_id=1973342819]
+position = Vector2(157, 351)
+scale = Vector2(0.82746464, 0.8274646)
+texture = ExtResource("5_m6i20")
+flip_h = true
+script = ExtResource("5_n4jwd")
+
+[node name="Spectator12" parent="spectators/right2" index="2" unique_id=1322309652 instance=ExtResource("6_n4jwd")]
+position = Vector2(155.00002, 473)
+scale = Vector2(0.9459459, 0.9459461)
+texture = ExtResource("7_exrgt")
+flip_h = true
+
+[node name="SpectatorsDrav22" type="Sprite2D" parent="spectators/right2" index="3" unique_id=1371255474]
+position = Vector2(157.01563, 597.10046)
+scale = Vector2(1.0575927, 1.057593)
+texture = ExtResource("8_oon6c")
+flip_h = true
+script = ExtResource("5_n4jwd")
+
+[node name="Spectator11" parent="spectators/right2" index="4" unique_id=1406292224 instance=ExtResource("6_n4jwd")]
+position = Vector2(156.00002, 738)
+scale = Vector2(0.89965606, 0.8996559)
+texture = ExtResource("9_ik4ym")
+flip_h = true
+
+[node name="SpectatorsDrav18" type="Sprite2D" parent="spectators/right2" index="5" unique_id=2135673711]
+position = Vector2(74, 169)
+texture = ExtResource("10_5ifoa")
+flip_h = true
+script = ExtResource("5_n4jwd")
+
+[node name="Spectator7" parent="spectators/right2" index="6" unique_id=1375160391 instance=ExtResource("6_n4jwd")]
+position = Vector2(70.00001, 329)
+scale = Vector2(0.8749998, 0.8749999)
+texture = ExtResource("11_3v77t")
+flip_h = true
+
+[node name="SpectatorsDrav19" type="Sprite2D" parent="spectators/right2" index="7" unique_id=1442601440]
+position = Vector2(161, 839)
+scale = Vector2(0.81702816, 0.81702816)
+texture = ExtResource("12_o0251")
+flip_h = true
+script = ExtResource("5_n4jwd")
+
+[node name="Spectator9" parent="spectators/right2" index="8" unique_id=127823609 instance=ExtResource("6_n4jwd")]
+position = Vector2(70, 462)
+scale = Vector2(1.0038126, 1.0038122)
+texture = ExtResource("13_6gqsg")
+flip_h = true
+
+[node name="Spectator8" parent="spectators/right2" index="9" unique_id=538397577 instance=ExtResource("6_n4jwd")]
+position = Vector2(59.000004, 626)
+scale = Vector2(0.79122335, 0.7912233)
+texture = ExtResource("14_opq0l")
+flip_h = true
+
+[node name="SpectatorsDrav17" type="Sprite2D" parent="spectators/right2" index="10" unique_id=77736097]
+position = Vector2(58.000004, 777)
+scale = Vector2(0.8420864, 0.8420863)
+texture = ExtResource("15_2gjv5")
+flip_h = true
+script = ExtResource("5_n4jwd")
+
+[node name="Spectator10" parent="spectators/right2" index="11" unique_id=268389779 instance=ExtResource("6_n4jwd")]
+position = Vector2(69, 918.00006)
+scale = Vector2(0.9610392, 0.9610392)
+texture = ExtResource("16_8rl71")
+flip_h = true
+
+[node name="SpectatorsDrav1" type="Sprite2D" parent="spectators/right2" index="12" unique_id=376874554]
+position = Vector2(165, 961)
+scale = Vector2(0.8362832, 0.8362832)
+texture = ExtResource("17_xr1k3")
+flip_h = true
+script = ExtResource("5_n4jwd")
+
+[node name="IntroCard" parent="." index="8" unique_id=2097013232]
+card_scale = Vector2(0.5, 0.5)
+
+[node name="CardSprite" parent="IntroCard" index="0" unique_id=194858648]
+texture = ExtResource("4_1g3pg")
+
+[node name="level_music" parent="." index="9" unique_id=2070691059]
+music = ExtResource("4_41xpc")
+volume = 0.705

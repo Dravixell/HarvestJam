@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cq5sb2xnvso4"]
+
+[ext_resource type="Texture2D" uid="uid://b4dk5cp33kavb" path="res://Assets/unhittableBall/Unhittable.png" id="1_cpe1q"]
+[ext_resource type="Script" uid="uid://oflr2wkfg63h" path="res://Scenes/ball/unhittable_ball.gd" id="1_wecb5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 12.0415945
+
+[node name="unhittable_ball" type="Area2D" unique_id=74273592]
+script = ExtResource("1_wecb5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=402363328]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_cpe1q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=716652771]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_g4v7s")

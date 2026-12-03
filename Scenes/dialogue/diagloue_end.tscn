@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://1x26w7hku548"]
+
+[ext_resource type="PackedScene" uid="uid://pgm8bk5w82oh" path="res://Scenes/dialogue/diagloue_system.tscn" id="1_p3v35"]
+[ext_resource type="Script" uid="uid://csxrybu3wyrof" path="res://Scenes/dialogue/diagloue_end.gd" id="2_ghvtg"]
+[ext_resource type="FontFile" uid="uid://eefjlc5hf4sf" path="res://Assets/UI/Pixel Game.otf" id="3_mbb5u"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ol50h"]
+font = ExtResource("3_mbb5u")
+font_size = 72
+
+[node name="DiagloueEnd" unique_id=866410456 instance=ExtResource("1_p3v35")]
+script = ExtResource("2_ghvtg")
+
+[node name="CharacterName" parent="Node2D/Control" parent_id_path=PackedInt32Array(2013401046) index="1" unique_id=2017477557]
+label_settings = SubResource("LabelSettings_ol50h")

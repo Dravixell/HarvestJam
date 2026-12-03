@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://83cr5ya7wb1t"]
+
+[ext_resource type="Script" uid="uid://c1lk2u2c4ixgy" path="res://Scenes/bosses/boss_4/boss_4_ball.gd" id="1_63yr7"]
+[ext_resource type="Texture2D" uid="uid://bhaf26sttb0ha" path="res://Assets/random_stuff/ball.png" id="1_r8h6d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 15.033297
+
+[node name="boss_4_ball" type="Area2D" unique_id=1676862579]
+script = ExtResource("1_63yr7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=331203979]
+modulate = Color(0, 1, 1, 1)
+texture = ExtResource("1_r8h6d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520542001]
+shape = SubResource("CircleShape2D_g4v7s")

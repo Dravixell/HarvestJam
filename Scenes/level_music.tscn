@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d177am7hseoyq"]
+
+[ext_resource type="Script" uid="uid://brel7oj7n8t03" path="res://Scenes/level_music.gd" id="1_5ofvd"]
+
+[node name="level_music" type="Node" unique_id=2070691059]
+script = ExtResource("1_5ofvd")

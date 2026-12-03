@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cfc4tm85h1jjc"]
+
+[ext_resource type="Script" uid="uid://u0virkkotww3" path="res://Scenes/spectators/spectator.gd" id="1_iquiv"]
+
+[node name="Spectator" type="Sprite2D" unique_id=1322309652]
+script = ExtResource("1_iquiv")

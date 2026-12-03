@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c05hnvl14d1na"]
+
+[ext_resource type="PackedScene" uid="uid://dqhy5n02wyk08" path="res://Scenes/Game/game.tscn" id="1_8vbyq"]
+[ext_resource type="PackedScene" uid="uid://regjanfrbv8q" path="res://Scenes/bosses/boss_4/boss_4.tscn" id="2_i40ha"]
+[ext_resource type="AudioStream" uid="uid://c8v6573d52jum" path="res://Assets/music/robot_boss_music.mp3" id="3_7o4ih"]
+[ext_resource type="Texture2D" uid="uid://dpk4fe5x0a2vl" path="res://Assets/cards/Card_boss_drav3.png" id="3_aqfla"]
+
+[node name="boss_4_level" unique_id=729707173 instance=ExtResource("1_8vbyq")]
+boss_name = "Ball-E"
+next_level = "uid://bu7ahb8leor5j"
+
+[node name="IntroCard" parent="." index="7" unique_id=2097013232]
+card_scale = Vector2(0.5, 0.5)
+
+[node name="CardSprite" parent="IntroCard" index="0" unique_id=194858648]
+texture = ExtResource("3_aqfla")
+
+[node name="Boss_4" parent="." index="8" unique_id=1319987275 instance=ExtResource("2_i40ha")]
+position = Vector2(744, 290)
+ball_speeds = Array[float]([700.0, 1400.0, 1800.0, 2500.0, 3500.0])
+
+[node name="level_music" parent="." index="9" unique_id=2070691059]
+music = ExtResource("3_7o4ih")
+volume = 0.51

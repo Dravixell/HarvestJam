@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bu7ahb8leor5j"]
+
+[ext_resource type="PackedScene" uid="uid://dqhy5n02wyk08" path="res://Scenes/Game/game.tscn" id="1_s4ea1"]
+[ext_resource type="PackedScene" uid="uid://clg1f7edbuyhm" path="res://Scenes/bosses/boss_3/boss_3.tscn" id="2_ymppm"]
+[ext_resource type="AudioStream" uid="uid://dulpt44x301q5" path="res://Assets/music/spider_boss_music.mp3" id="3_dvhwo"]
+[ext_resource type="Texture2D" uid="uid://cxgljum0ewldf" path="res://Assets/cards/Card_boss_drav5.png" id="3_rld1e"]
+
+[node name="boss_3_level" unique_id=729707173 instance=ExtResource("1_s4ea1")]
+boss_name = "Webster"
+next_level = "uid://bgdeoriq15tsg"
+stop_boss_hit = 0.1
+stop_player_hit = 0.12
+
+[node name="IntroCard" parent="." index="7" unique_id=2097013232]
+card_scale = Vector2(0.5, 0.5)
+
+[node name="CardSprite" parent="IntroCard" index="0" unique_id=194858648]
+texture = ExtResource("3_rld1e")
+
+[node name="boss_3" parent="." index="8" unique_id=1845394732 instance=ExtResource("2_ymppm")]
+position = Vector2(738, 317)
+max_health = 22
+serve_again_after = 2.6
+body_swing_degrees = 50.0
+body_swing_speed = 1.0
+
+[node name="level_music" parent="." index="9" unique_id=2070691059]
+music = ExtResource("3_dvhwo")
+volume = 0.1

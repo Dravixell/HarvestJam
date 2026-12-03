@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dwv8ksxgee8i5"]
+
+[ext_resource type="Script" uid="uid://2euv7r76njbl" path="res://Scenes/bosses/boss_5/helper_1.gd" id="1_is2gn"]
+[ext_resource type="Texture2D" uid="uid://mjrgm17qsamo" path="res://Assets/music/Helper_effect_drav_0000.png" id="1_xupx7"]
+[ext_resource type="Texture2D" uid="uid://xi8shin0517p" path="res://Assets/music/Helper_effect_drav_0001.png" id="2_is2gn"]
+[ext_resource type="Texture2D" uid="uid://doag74o1sky0y" path="res://Assets/boss_5/Helper1_drav_0000.png" id="3_8sjm7"]
+[ext_resource type="Texture2D" uid="uid://bqnhrm3r4f85v" path="res://Assets/music/Helper_effect_drav_0002.png" id="3_ua3w6"]
+[ext_resource type="Texture2D" uid="uid://c8t1w2vjkw32j" path="res://Assets/music/Helper_effect_drav_0003.png" id="4_hee7l"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xupx7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_is2gn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ua3w6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hee7l")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8sjm7")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 38.209946
+
+[node name="helper1" type="Area2D" unique_id=1507973889]
+script = ExtResource("1_is2gn")
+zigzag_shot_interval = 0.6
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1657584604]
+position = Vector2(0, 39)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+autoplay = "default"
+frame_progress = 0.07635302
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1738075561]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"normal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=4179783]
+position = Vector2(1, 11)
+shape = SubResource("CircleShape2D_g4v7s")

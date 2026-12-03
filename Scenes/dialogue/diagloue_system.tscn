@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://pgm8bk5w82oh"]
+
+[ext_resource type="Script" uid="uid://f2xysgj481yv" path="res://Scenes/dialogue/diagloue_system.gd" id="1_dc0yo"]
+[ext_resource type="Texture2D" uid="uid://bvv8pa638qf7v" path="res://Assets/UI/dialoguCover.png" id="2_dyjrm"]
+[ext_resource type="Texture2D" uid="uid://ei1vrxsshwxj" path="res://Assets/random_stuff/Background_Driv.jpg" id="2_nt4ew"]
+[ext_resource type="FontFile" uid="uid://eefjlc5hf4sf" path="res://Assets/UI/Pixel Game.otf" id="3_ro5t2"]
+[ext_resource type="Texture2D" uid="uid://bjy48af20krwt" path="res://Assets/trainer_drav.png" id="3_v1mok"]
+[ext_resource type="Shader" uid="uid://csxrgcp02gdfi" path="res://Scenes/mainMenu/main_menu.gdshader" id="4_dyjrm"]
+[ext_resource type="AudioStream" uid="uid://be1cqgrnnq5jc" path="res://Assets/sfx/cutscenes/dialogueSE.mp3" id="5_ro5t2"]
+
+[sub_resource type="Theme" id="Theme_g4v7s"]
+default_font = ExtResource("3_ro5t2")
+default_font_size = 45
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("3_ro5t2")
+font_size = 72
+outline_size = 26
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ro5t2"]
+shader = ExtResource("4_dyjrm")
+shader_parameter/boil_strength = 0.0010000000475
+shader_parameter/boil_scale = 34.795001415262504
+shader_parameter/boil_fps = 8.0
+shader_parameter/vignette_strength = 0.7750000368125
+shader_parameter/vignette_start = 0.2050000097375
+shader_parameter/grain_strength = 0.050000002375
+
+[sub_resource type="LabelSettings" id="LabelSettings_dyjrm"]
+font = ExtResource("3_ro5t2")
+font_size = 30
+font_color = Color(0.26657522, 0.2665752, 0.2665752, 1)
+
+[sub_resource type="Animation" id="Animation_v1mok"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/Sprite2D3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(744.00006, 581)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/Sprite2D3:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_nt4ew"]
+resource_name = "idle"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/Sprite2D3:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(744.00006, 581), Vector2(744, 602.27), Vector2(744.00006, 581)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/Sprite2D3:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.017453292, -0.017453292, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v1mok"]
+_data = {
+&"RESET": SubResource("Animation_v1mok"),
+&"idle": SubResource("Animation_nt4ew")
+}
+
+[node name="DiagloueStart" type="Node2D" unique_id=866410456]
+script = ExtResource("1_dc0yo")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=407720451]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D" unique_id=820692382]
+position = Vector2(-28, -21.449951)
+scale = Vector2(0.58178276, 0.531712)
+texture = ExtResource("2_nt4ew")
+centered = false
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D" unique_id=1619540031]
+position = Vector2(744.00006, 581)
+scale = Vector2(1.0060109, 1.0060109)
+texture = ExtResource("3_v1mok")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1956865586]
+position = Vector2(740.0515, 925.55005)
+texture = ExtResource("2_dyjrm")
+
+[node name="Timer" type="Timer" parent="Node2D" unique_id=1301673234]
+wait_time = 0.04
+
+[node name="Label" type="Label" parent="Node2D" unique_id=317609853]
+offset_left = 740.0515
+offset_top = 925.55005
+offset_right = 780.0515
+offset_bottom = 948.55005
+
+[node name="Control" type="Control" parent="Node2D" unique_id=2013401046]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 285.0515
+offset_top = 844.05005
+offset_right = 1195.0515
+offset_bottom = 1007.05005
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueText" type="RichTextLabel" parent="Node2D/Control" unique_id=1795895143]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.5
+offset_right = 890.0
+offset_bottom = 143.5
+theme = SubResource("Theme_g4v7s")
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+fit_content = true
+
+[node name="CharacterName" type="Label" parent="Node2D/Control" unique_id=2017477557]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -71.5
+offset_right = 216.0
+offset_bottom = 2.5
+text = "Old Man"
+label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="shader" type="CanvasLayer" parent="Node2D" unique_id=452357846]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/shader" unique_id=233577945]
+material = SubResource("ShaderMaterial_ro5t2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label3" type="Label" parent="Node2D" unique_id=2038396319]
+modulate = Color(1, 1, 1, 0.56078434)
+offset_left = 896.0515
+offset_top = 969.55005
+offset_right = 1420.0515
+offset_bottom = 1043.55
+text = "press space to continue..."
+label_settings = SubResource("LabelSettings_dyjrm")
+
+[node name="DialogueSe" type="AudioStreamPlayer" parent="Node2D" unique_id=955374899]
+stream = ExtResource("5_ro5t2")
+volume_db = -15.421
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Node2D" unique_id=2071881211]
+layer = -100
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=40828861]
+libraries/ = SubResource("AnimationLibrary_v1mok")
+autoplay = &"idle"
+
+[connection signal="timeout" from="Node2D/Timer" to="." method="_on_timer_timeout"]

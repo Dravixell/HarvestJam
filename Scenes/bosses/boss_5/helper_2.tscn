@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bqc215ppcssan"]
+
+[ext_resource type="PackedScene" uid="uid://dwv8ksxgee8i5" path="res://Scenes/bosses/boss_5/helper_1.tscn" id="1_pqfki"]
+[ext_resource type="Texture2D" uid="uid://boq4fewj0ygjy" path="res://Assets/music/Helper2_drav_0000.png" id="4_xeqp4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_xeqp4")
+}],
+"loop": 0,
+"name": &"normal",
+"speed": 5.0
+}]
+
+[node name="helper2" unique_id=1507973889 instance=ExtResource("1_pqfki")]
+
+[node name="AnimatedSprite2D2" parent="." index="0" unique_id=1657584604]
+frame_progress = 0.7216506
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=1738075561]
+visible = false
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="." index="2" unique_id=1515691007]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"normal"

@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://n07owcf2o4xi"]
+
+[ext_resource type="Script" uid="uid://daoc1u7sdismk" path="res://Scenes/Game/ty.gd" id="1_07mrj"]
+[ext_resource type="Shader" uid="uid://csxrgcp02gdfi" path="res://Scenes/mainMenu/main_menu.gdshader" id="1_talyw"]
+[ext_resource type="FontFile" uid="uid://dg3phdik0s7ix" path="res://Assets/random_stuff/Cringe.ttf" id="2_07mrj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p0oor"]
+shader = ExtResource("1_talyw")
+shader_parameter/boil_strength = 0.0010000000475
+shader_parameter/boil_scale = 34.795001415262504
+shader_parameter/boil_fps = 8.0
+shader_parameter/vignette_strength = 0.370000017575
+shader_parameter/vignette_start = 0.330000015675
+shader_parameter/grain_strength = 0.035
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("2_07mrj")
+font_size = 264
+
+[node name="TY" type="Control" unique_id=120839037]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_07mrj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1687462786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=579809507]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=2134675610]
+material = SubResource("ShaderMaterial_p0oor")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="." unique_id=477828155]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 140.0
+offset_right = 1302.0
+offset_bottom = 941.0
+text = "Thank you
+for playing
+our game"
+label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="Timer" type="Timer" parent="." unique_id=140299153]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

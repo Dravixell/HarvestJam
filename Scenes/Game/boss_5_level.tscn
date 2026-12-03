@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bgdeoriq15tsg"]
+
+[ext_resource type="PackedScene" uid="uid://dqhy5n02wyk08" path="res://Scenes/Game/game.tscn" id="1_6wkpi"]
+[ext_resource type="PackedScene" uid="uid://uqwv76joafnk" path="res://Scenes/bosses/boss_5/boss_5.tscn" id="2_4hbfx"]
+[ext_resource type="AudioStream" uid="uid://dncv3k6j3brow" path="res://Assets/music/Alien_boss_music.mp3" id="2_f3xgs"]
+[ext_resource type="Texture2D" uid="uid://cfmu5yoghbojv" path="res://Assets/cards/Card_boss_drav4.png" id="2_xidme"]
+[ext_resource type="PackedScene" uid="uid://dwv8ksxgee8i5" path="res://Scenes/bosses/boss_5/helper_1.tscn" id="3_3vbvs"]
+[ext_resource type="PackedScene" uid="uid://dol5yqgx2c7wx" path="res://Scenes/ball/ball.tscn" id="3_gwkf7"]
+[ext_resource type="PackedScene" uid="uid://cq5sb2xnvso4" path="res://Scenes/ball/unhittable_ball.tscn" id="4_3vbvs"]
+[ext_resource type="PackedScene" uid="uid://bqc215ppcssan" path="res://Scenes/bosses/boss_5/helper_2.tscn" id="4_gwkf7"]
+
+[node name="boss_5_level" unique_id=729707173 instance=ExtResource("1_6wkpi")]
+boss_name = "Racketor"
+next_level = "uid://1x26w7hku548"
+boss_4_cheer_volume = -30.0
+
+[node name="IntroCard" parent="." index="7" unique_id=2097013232]
+card_scale = Vector2(0.5, 0.5)
+
+[node name="CardSprite" parent="IntroCard" index="0" unique_id=194858648]
+texture = ExtResource("2_xidme")
+
+[node name="level_music" parent="." index="8" unique_id=2070691059]
+music = ExtResource("2_f3xgs")
+volume = 0.105
+
+[node name="boss_5" parent="." index="10" unique_id=1416894612 instance=ExtResource("2_4hbfx")]
+position = Vector2(730, 287)
+ball_scene = ExtResource("3_gwkf7")
+max_health = 30
+phase2_at_health = 15
+shot_interval = 1.8
+move_in_phase_2 = false
+
+[node name="helper1" parent="." index="11" unique_id=1507973889 instance=ExtResource("3_3vbvs")]
+position = Vector2(469, 272)
+spiky_scene = ExtResource("4_3vbvs")
+move_speed = 180.0
+start_direction = -1
+zigzag_shot_interval = 1.1
+
+[node name="helper2" parent="." index="12" unique_id=1022665828 instance=ExtResource("4_gwkf7")]
+position = Vector2(974, 264)
+spiky_scene = ExtResource("4_3vbvs")
+move_speed = 180.0
+zigzag_speed = 250.0
+zigzag_shot_interval = 1.1

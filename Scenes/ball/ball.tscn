@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dol5yqgx2c7wx"]
+
+[ext_resource type="Script" uid="uid://cbaw10n1q517i" path="res://Scenes/ball/ball.gd" id="1_rvw15"]
+[ext_resource type="Texture2D" uid="uid://bhaf26sttb0ha" path="res://Assets/random_stuff/ball.png" id="2_680aq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 16.0
+
+[node name="Ball" type="Area2D" unique_id=621591788]
+collision_mask = 3
+script = ExtResource("1_rvw15")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=852518983]
+position = Vector2(0, 2)
+texture = ExtResource("2_680aq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=323161198]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_g4v7s")
+debug_color = Color(0.9534226, 1.8289685e-06, 0.5561331, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

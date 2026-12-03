@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://d2v23yupv5yls"]
+
+[ext_resource type="Script" uid="uid://chn1i23uo12up" path="res://Scenes/mainMenu/main_menu.gd" id="1_iw5ve"]
+[ext_resource type="Shader" uid="uid://csxrgcp02gdfi" path="res://Scenes/mainMenu/main_menu.gdshader" id="2_1g0hj"]
+[ext_resource type="Texture2D" uid="uid://b75psacn33gjb" path="res://Assets/UI/start_button.png" id="4_j5pnm"]
+[ext_resource type="FontFile" uid="uid://eefjlc5hf4sf" path="res://Assets/UI/Pixel Game.otf" id="5_3kk0c"]
+[ext_resource type="Texture2D" uid="uid://ei1vrxsshwxj" path="res://Assets/random_stuff/Background_Driv.jpg" id="6_3kk0c"]
+[ext_resource type="FontFile" uid="uid://csoorr1i3frqd" path="res://Assets/UI/Child Hood.otf" id="6_r634a"]
+[ext_resource type="PackedScene" uid="uid://dol5yqgx2c7wx" path="res://Scenes/ball/ball.tscn" id="7_r634a"]
+[ext_resource type="AudioStream" uid="uid://d30bjed08lurs" path="res://Assets/music/menu_music.wav" id="8_xob5d"]
+[ext_resource type="AudioStream" uid="uid://bxo18y76ymyk0" path="res://Assets/sfx/hover.mp3" id="9_vt0eg"]
+[ext_resource type="AudioStream" uid="uid://n4tq1cb1im4" path="res://Assets/sfx/click.mp3" id="10_jc4fm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("2_1g0hj")
+shader_parameter/boil_strength = 0.0018
+shader_parameter/boil_scale = 43.10800181013
+shader_parameter/boil_fps = 8.0
+shader_parameter/vignette_strength = 0.2850000135375
+shader_parameter/vignette_start = 0.3510000166725
+shader_parameter/grain_strength = 0.1110000052725
+
+[sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
+font = ExtResource("5_3kk0c")
+font_size = 275
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
+font = ExtResource("6_r634a")
+font_size = 212
+outline_size = 139
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(122, 1318)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xob5d"]
+size = Vector2(122, 1525.1685)
+
+[node name="MainMenu" type="Node2D" unique_id=71734939]
+script = ExtResource("1_iw5ve")
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=339184148]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=1422580324]
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=187256485]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1310859639]
+
+[node name="startsButton" type="Control" parent="CanvasLayer2" unique_id=918542714]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 14.499939
+offset_top = 173.0
+offset_right = 14.499939
+offset_bottom = 173.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.605, 0.605)
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer2/startsButton" unique_id=424284011]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -655.99994
+offset_top = -139.5
+offset_right = -375.99994
+offset_bottom = -69.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.655, 4.655)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("4_j5pnm")
+
+[node name="Label" type="Label" parent="CanvasLayer2/startsButton" unique_id=2093165644]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -314.0
+offset_top = -107.0
+offset_right = 434.0
+offset_bottom = 239.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "START"
+label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="Label" type="Label" parent="CanvasLayer2" unique_id=1691746054]
+offset_left = 287.0
+offset_top = 58.0
+offset_right = 2435.0
+offset_bottom = 669.0
+text = "Tennis Tourney"
+label_settings = SubResource("LabelSettings_57qmd")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1606321600]
+position = Vector2(-247, -159.99998)
+scale = Vector2(0.7558417, 0.7558417)
+texture = ExtResource("6_3kk0c")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=822668768]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=207115545]
+position = Vector2(-27, 570)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1357675653]
+position = Vector2(753, 1138.9999)
+rotation = -1.5739388
+shape = SubResource("RectangleShape2D_xob5d")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1086708269]
+position = Vector2(733.99994, -46)
+rotation = -1.5739388
+shape = SubResource("RectangleShape2D_xob5d")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1737938984]
+position = Vector2(1515, 600)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Ball" parent="." unique_id=621591788 instance=ExtResource("7_r634a")]
+position = Vector2(153, 1014)
+
+[node name="Ball2" parent="." unique_id=1070202086 instance=ExtResource("7_r634a")]
+position = Vector2(1340, 995)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1434558593]
+stream = ExtResource("8_xob5d")
+autoplay = true
+
+[node name="click" type="AudioStreamPlayer" parent="." unique_id=1013528381]
+stream = ExtResource("9_vt0eg")
+volume_db = 8.435
+
+[node name="hover" type="AudioStreamPlayer" parent="." unique_id=1623516220]
+stream = ExtResource("10_jc4fm")
+
+[connection signal="mouse_entered" from="CanvasLayer2/startsButton/TextureButton" to="." method="_on_texture_button_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer2/startsButton/TextureButton" to="." method="_on_texture_button_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer2/startsButton/TextureButton" to="." method="_on_texture_button_pressed"]
